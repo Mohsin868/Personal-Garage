@@ -1,5 +1,5 @@
-
 {% extends 'base.html' %}
+{% load humanize %}
 
 {% block title %}
 Dashboard | My Personal Garage
@@ -47,6 +47,219 @@ Dashboard | My Personal Garage
     </section>
 
 
+    <!-- Maintenance Overview -->
+    <section class="maintenance-overview">
+
+        <div class="section-heading">
+            <div>
+                <h2>Maintenance Overview</h2>
+                <p>Keep track of your vehicle service schedules.</p>
+            </div>
+        </div>
+
+        <div class="maintenance-summary">
+
+            <div class="reminder-summary overdue-summary">
+                <span>Overdue Services</span>
+                <strong>{{ overdue_count }}</strong>
+            </div>
+
+            <div class="reminder-summary upcoming-summary">
+                <span>Due Within 30 Days</span>
+                <strong>{{ upcoming_count }}</strong>
+            </div>
+
+            {% if mileage_update_services %}
+
+                <div class="reminder-empty">
+                    <strong>Update your vehicle mileage</strong>
+
+                    <p>
+                        Some vehicles have scheduled mileage-based maintenance,
+                        but their current odometer reading has not been entered.
+                    </p>
+
+                    {% for record in mileage_update_services %}
+                        <p>
+                            {{ record.car.name }} —
+                            <a href="{% url 'edit_car' record.car.id %}">
+                                Update mileage
+                            </a>
+                        </p>
+                    {% endfor %}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Overdue Services -->
+        <div class="reminder-group">
+
+            <h3 class="reminder-heading overdue-heading">
+                Overdue Maintenance
+            </h3>
+
+            {% for record in overdue_services %}
+
+                <div class="reminder-card overdue-card">
+
+                    <div class="reminder-details">
+                        <strong>{{ record.car.name }}</strong>
+
+                        <span>
+                            {{ record.get_service_type_display }}
+                        </span>
+
+                        {% if record.next_service_date %}
+                            <small>
+                                Due date: {{ record.next_service_date|date:"d M Y" }}
+                            </small>
+                        {% endif %}
+
+                        {% if record.next_service_mileage %}
+                            <small>
+                                Target mileage: {{ record.next_service_mileage|intcomma }} km
+                            </small>
+
+                            <small>
+                                Current mileage: {{ record.car.current_odometer|intcomma }} km
+                            </small>
+                        {% endif %}
+                    </div>
+
+                    <a
+                        href="{% url 'car_detail' record.car.id %}"
+                        class="btn btn-outline"
+                    >
+                        View Vehicle
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <p class="reminder-empty">
+                    No overdue maintenance. Great job!
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Upcoming Services -->
+        <div class="reminder-group">
+
+            <h3 class="reminder-heading upcoming-heading">
+                Upcoming Maintenance
+            </h3>
+
+            {% for record in upcoming_services %}
+
+                <div class="reminder-card upcoming-card">
+
+                    <div class="reminder-details">
+                        <strong>{{ record.car.name }}</strong>
+
+                        <span>
+                            {{ record.get_service_type_display }}
+                        </span>
+
+                        {% if record.next_service_date %}
+                            <small>
+                                Due date: {{ record.next_service_date|date:"d M Y" }}
+                            </small>
+                        {% endif %}
+
+                        {% if record.next_service_mileage %}
+                            <small>
+                                Target mileage: {{ record.next_service_mileage|intcomma }} km
+                            </small>
+
+                            <small>
+                                Current mileage: {{ record.car.current_odometer|intcomma }} km
+                            </small>
+                        {% endif %}
+                    </div>
+
+                    <a
+                        href="{% url 'car_detail' record.car.id %}"
+                        class="btn btn-outline"
+                    >
+                        View Vehicle
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <p class="reminder-empty">
+                    No maintenance due within the next 30 days.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Future Scheduled Services -->
+        {% if scheduled_services %}
+
+            <div class="reminder-group">
+
+                <h3 class="reminder-heading scheduled-heading">
+                    Later Scheduled Maintenance
+                </h3>
+
+                {% for record in scheduled_services %}
+
+                    <div class="reminder-card scheduled-card">
+
+                        <div class="reminder-details">
+                            <strong>{{ record.car.name }}</strong>
+
+                            <span>
+                                {{ record.get_service_type_display }}
+                            </span>
+
+                            {% if record.next_service_date %}
+                                <small>
+                                    Due date: {{ record.next_service_date|date:"d M Y" }}
+                                </small>
+                            {% endif %}
+
+                            {% if record.next_service_mileage %}
+                                <small>
+                                    Target mileage: {{ record.next_service_mileage|intcomma }} km
+                                </small>
+
+                                <small>
+                                    Current mileage: {{ record.car.current_odometer|intcomma }} km
+                                </small>
+                            {% endif %}
+                        </div>
+
+                        <a
+                            href="{% url 'car_detail' record.car.id %}"
+                            class="btn btn-outline"
+                        >
+                            View Vehicle
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- Vehicle List -->
     <section class="vehicles-section">
 
         <div class="section-heading">
@@ -57,7 +270,6 @@ Dashboard | My Personal Garage
         </div>
 
 
-        
         <form method="GET" class="search-form" id="searchForm">
 
             <input

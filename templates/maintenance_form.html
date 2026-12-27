@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} | My Garage{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="car-card">
+        <h2>{{ page_title }}</h2>
+        <p>Vehicle: <strong>{{ car.name }}</strong></p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Save Maintenance Record</button>
+            <a href="{% url 'car_detail' car.id %}">Cancel</a>
+        </form>
+    </section>
+</div>
+{% endblock %}

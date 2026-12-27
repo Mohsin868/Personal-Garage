@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Maintenance Record | My Garage{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="car-card">
+        <h2>Delete Maintenance Record</h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ record.get_service_type_display }}</strong>
+            for {{ record.car.name }}?
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit">Yes, Delete Record</button>
+            <a href="{% url 'car_detail' record.car.id %}">Cancel</a>
+        </form>
+    </section>
+</div>
+{% endblock %}

@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
     "garage",
     "accounts",
+    'django.contrib.humanize',
 ]
 
 MIDDLEWARE = [

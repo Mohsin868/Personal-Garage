@@ -14,6 +14,7 @@ class CarForm(forms.ModelForm):
             'model_year',
             'engine',
             'registration',
+            'current_odometer',
             'image',
         ]
 
@@ -77,3 +78,22 @@ class CarForm(forms.ModelForm):
                 )
 
         return registration
+
+    def clean_current_odometer(self):
+        current_odometer = self.cleaned_data['current_odometer']
+
+        latest_record = self.instance.maintenance_records.order_by(
+            '-service_date',
+            '-id'
+        ).first() if self.instance.pk else None
+
+        if (
+            latest_record
+            and current_odometer < latest_record.odometer
+        ):
+            raise forms.ValidationError(
+                f'Current mileage cannot be lower than the latest '
+                f'maintenance reading ({latest_record.odometer:,} km).'
+            )
+
+        return current_odometer

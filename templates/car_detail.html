@@ -41,18 +41,108 @@ Vehicle Details | My Garage
             <span class="label">Registration:</span>
             {{ car.registration }}
         </div>
+        <div class="car-detail">
+            <span class="label">Current Odometer:</span>
+
+            {% if car.current_odometer > 0 %}
+                {{ car.current_odometer|floatformat:0 }} km
+            {% else %}
+                Not updated yet
+            {% endif %}
+        </div>
 
         <p>
             <a href="{% url 'edit_car' car.id %}">Edit Vehicle</a>
-        </p>
-
-        <p>
+            |
             <a href="{% url 'delete_car' car.id %}">Delete Vehicle</a>
-        </p>
-
-        <p>
+            |
             <a href="{% url 'home' %}">Back to Garage</a>
         </p>
+
+    </section>
+
+    <section class="car-card">
+
+        <h2>Maintenance & Service History</h2>
+
+        <div class="car-detail">
+            <span class="label">Total Service Records:</span>
+            {{ maintenance_records|length }}
+        </div>
+
+        <div class="car-detail">
+            <span class="label">Total Maintenance Cost:</span>
+            PKR {{ total_maintenance_cost|floatformat:2 }}
+        </div>
+
+        <p>
+            <a href="{% url 'add_maintenance' car.id %}">
+                + Add Maintenance Record
+            </a>
+        </p>
+
+        {% for record in maintenance_records %}
+
+            <div class="car-card">
+
+                <h3>{{ record.get_service_type_display }}</h3>
+
+                <p>
+                    <strong>Service Date:</strong>
+                    {{ record.service_date }}
+                </p>
+
+                <p>
+                    <strong>Description:</strong>
+                    {{ record.description }}
+                </p>
+
+                <p>
+                    <strong>Odometer:</strong>
+                    {{ record.odometer }} km
+                </p>
+
+                <p>
+                    <strong>Cost:</strong>
+                    PKR {{ record.cost|floatformat:2 }}
+                </p>
+
+                <p>
+                    <strong>Workshop:</strong>
+                    {{ record.workshop|default:"Not specified" }}
+                </p>
+
+                <p>
+                    <strong>Next Service Date:</strong>
+                    {{ record.next_service_date|default:"Not scheduled" }}
+                </p>
+
+                <p>
+                    <strong>Next Service Mileage:</strong>
+                    {% if record.next_service_mileage %}
+                        {{ record.next_service_mileage }} km
+                    {% else %}
+                        Not scheduled
+                    {% endif %}
+                </p>
+
+                <p>
+                    <a href="{% url 'edit_maintenance' record.id %}">
+                        Edit
+                    </a>
+                    |
+                    <a href="{% url 'delete_maintenance' record.id %}">
+                        Delete
+                    </a>
+                </p>
+
+            </div>
+
+        {% empty %}
+
+            <p>No maintenance records yet. Add your first service record!</p>
+
+        {% endfor %}
 
     </section>
 

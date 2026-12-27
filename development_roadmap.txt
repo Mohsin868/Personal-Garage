@@ -1,0 +1,32 @@
+Development phases
+Phase 1 — Strengthen existing features
+Start here
+
+1. Automatic odometer synchronization
+2. Advanced maintenance history filters
+3. Maintenance receipt and image uploads
+4. Improved service reminders
+5. Maintenance record validation and tests
+
+Phase 2 — Vehicle running costs
+6. Fuel tracking and fuel economy calculations
+7. Expense management
+8. Monthly and yearly budgets
+
+Phase 3 — Analytics and documents
+9. Interactive analytics dashboard
+10. Vehicle document management
+11. Expiry notifications
+12. PDF and Excel reports
+
+Phase 4 — Advanced functionality
+13. Component and parts tracking
+14. Workshop directory
+15. Email notifications and scheduled reminders
+16. Django REST Framework API
+
+Phase 5 — Intelligent features
+17. Maintenance cost predictions
+18. AI maintenance assistant
+19. Vehicle comparisons and advanced analytics
+20. Final UI/UX improvements and deployment
