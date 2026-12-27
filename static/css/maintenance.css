@@ -1,0 +1,124 @@
+
+/* =========================================
+   MAINTENANCE AND SERVICE REMINDERS
+========================================= */
+
+.maintenance-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.reminder-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+}
+
+.reminder-summary span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.reminder-summary strong {
+    font-size: 24px;
+}
+
+.overdue-summary {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+.upcoming-summary {
+    background: var(--color-warning-bg);
+    color: var(--color-warning);
+}
+
+/* Reminder groups */
+
+.reminder-group {
+    margin-top: 22px;
+}
+
+.reminder-heading {
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.overdue-heading {
+    color: var(--color-danger);
+}
+
+.upcoming-heading {
+    color: var(--color-warning);
+}
+
+.scheduled-heading {
+    color: var(--color-primary);
+}
+
+/* Reminder cards */
+
+.reminder-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    margin-bottom: 10px;
+    padding: 15px 17px;
+
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+.overdue-card {
+    border-left: 3px solid var(--color-danger);
+}
+
+.upcoming-card {
+    border-left: 3px solid #f59e0b;
+}
+
+.scheduled-card {
+    border-left: 3px solid var(--color-primary);
+}
+
+.reminder-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.reminder-details strong {
+    color: var(--color-navy);
+    font-size: 14px;
+}
+
+.reminder-details span {
+    color: var(--color-text);
+    font-size: 13px;
+}
+
+.reminder-details small {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.reminder-empty {
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.reminder-empty p {
+    margin-top: 5px;
+    font-size: 13px;
+}

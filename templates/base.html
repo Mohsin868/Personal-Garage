@@ -9,7 +9,23 @@
 
     <title>{% block title %}My Personal Garage{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Design foundation -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    <!-- Layout and navigation -->
+    <link rel="stylesheet" href="{% static 'css/layout.css' %}">
+
+    <!-- Shared components -->
+    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+
+    <!-- Page-specific styling -->
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/vehicles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/maintenance.css' %}">
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+
+    <!-- Responsive styling -->
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
 </head>
 
 <body>
@@ -35,7 +51,6 @@
                         <button type="submit" class="logout-button">
                             Logout
                         </button>
-
                     </form>
 
                 {% else %}

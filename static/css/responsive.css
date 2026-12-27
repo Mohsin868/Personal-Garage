@@ -1,0 +1,147 @@
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Tablets */
+
+@media (max-width: 900px) {
+
+    .container,
+    .nav-container {
+        width: min(100% - 32px, 1180px);
+    }
+
+    .search-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .search-form button,
+    .search-form a {
+        width: 100%;
+    }
+
+    .vehicle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile devices */
+
+@media (max-width: 600px) {
+
+    .container,
+    .nav-container {
+        width: calc(100% - 28px);
+    }
+
+    .nav-container {
+        min-height: 65px;
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links > a,
+    .logout-button {
+        font-size: 12px;
+    }
+
+    .dashboard-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 22px;
+        padding: 22px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-welcome > a {
+        width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+
+    .maintenance-overview {
+        padding: 18px;
+    }
+
+    .maintenance-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .reminder-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .reminder-card > a {
+        width: 100%;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-image {
+        height: 190px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .form-container,
+    .car-card {
+        padding: 20px;
+        margin: 22px auto;
+    }
+
+    .vehicle-detail-image {
+        height: 220px;
+    }
+
+    .car-detail {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .car-detail .label {
+        min-width: 0;
+    }
+
+    .site-footer {
+        margin-top: 35px;
+    }
+
+}

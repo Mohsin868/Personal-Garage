@@ -1,0 +1,90 @@
+
+/* =========================================
+   SITE LAYOUT AND NAVIGATION
+========================================= */
+
+.container {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+/* Header */
+
+.site-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    width: min(1180px, calc(100% - 40px));
+    min-height: 72px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    color: var(--color-navy);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.brand:hover {
+    color: var(--color-primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links > a {
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links > a:hover {
+    color: var(--color-primary);
+}
+
+/* Logout */
+
+.logout-form {
+    display: inline-flex;
+}
+
+.logout-button {
+    border: none;
+    background: transparent;
+    color: var(--color-muted);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.logout-button:hover {
+    color: var(--color-danger);
+}
+
+/* Footer */
+
+.site-footer {
+    margin-top: 60px;
+    padding: 25px 20px;
+    text-align: center;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+}
+
+.site-footer p {
+    font-size: 13px;
+    margin: 3px 0;
+}
