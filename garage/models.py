@@ -96,3 +96,15 @@ class MaintenanceRecord(models.Model):
 
     def __str__(self):
         return f'{self.car.name} - {self.get_service_type_display()}'
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+
+        # Automatically update the car's odometer when
+        # a maintenance record has a higher mileage.
+        Car.objects.filter(
+            pk=self.car_id,
+            current_odometer__lt=self.odometer
+        ).update(
+            current_odometer=self.odometer
+        )

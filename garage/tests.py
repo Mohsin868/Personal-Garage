@@ -487,3 +487,68 @@ class MaintenanceRecordTests(TestCase):
             ).exists()
         )
 
+
+
+class OdometerSynchronizationTests(TestCase):
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username='odometer_user',
+            password='TestPassword123!'
+        )
+
+        self.car = Car.objects.create(
+            owner=self.user,
+            name='Toyota Yaris',
+            model_year=2021,
+            engine='1.0L',
+            registration='ODO-123',
+            current_odometer=0
+        )
+
+    def create_record(self, odometer):
+        return MaintenanceRecord.objects.create(
+            car=self.car,
+            service_type='oil_change',
+            description='Odometer synchronization test.',
+            service_date='2026-12-20',
+            odometer=odometer,
+            cost=5000
+        )
+
+    def test_new_maintenance_record_updates_car_odometer(self):
+        self.create_record(50000)
+
+        self.car.refresh_from_db()
+
+        self.assertEqual(self.car.current_odometer, 50000)
+
+    def test_lower_maintenance_reading_does_not_reduce_odometer(self):
+        self.car.current_odometer = 52000
+        self.car.save()
+
+        self.create_record(50000)
+
+        self.car.refresh_from_db()
+
+        self.assertEqual(self.car.current_odometer, 52000)
+
+    def test_editing_record_to_higher_mileage_updates_odometer(self):
+        record = self.create_record(50000)
+
+        record.odometer = 53000
+        record.save()
+
+        self.car.refresh_from_db()
+
+        self.assertEqual(self.car.current_odometer, 53000)
+
+    def test_editing_old_record_to_lower_mileage_preserves_odometer(self):
+        record = self.create_record(53000)
+
+        record.odometer = 49000
+        record.save()
+
+        self.car.refresh_from_db()
+
+        self.assertEqual(self.car.current_odometer, 53000)
