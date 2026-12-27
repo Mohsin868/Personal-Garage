@@ -1,0 +1,108 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard | My Personal Garage
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <section class="dashboard-welcome">
+
+        <div>
+            <p class="eyebrow">VEHICLE MANAGEMENT</p>
+            <h1>Welcome to Your Garage</h1>
+            <p>Manage and monitor all your vehicles from one place.</p>
+        </div>
+
+        <a href="{% url 'add_car' %}" class="btn btn-primary">
+            + Add New Vehicle
+        </a>
+
+    </section>
+
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Vehicles</p>
+            <h2>{{ total_cars }}</h2>
+            <span>Vehicles in your garage</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Latest Model Year</p>
+            <h2>{{ latest_model_year }}</h2>
+            <span>Newest vehicle model</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Engine Types</p>
+            <h2>{{ engine_types }}</h2>
+            <span>Different engine descriptions</span>
+        </div>
+
+    </section>
+
+
+    <section class="vehicles-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>My Vehicles</h2>
+                <p>All vehicles registered in your garage.</p>
+            </div>
+        </div>
+
+
+        
+        <form method="GET" class="search-form" id="searchForm">
+
+            <input
+                type="text"
+                name="search"
+                id="searchInput"
+                placeholder="Search vehicle name..."
+                value="{{ search_query }}"
+            >
+
+            <input
+                type="number"
+                name="year"
+                id="yearInput"
+                placeholder="Model year"
+                value="{{ year_filter }}"
+            >
+
+            <input
+                type="text"
+                name="engine"
+                id="engineInput"
+                placeholder="Engine type..."
+                value="{{ engine_filter }}"
+            >
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+
+            <a href="{% url 'home' %}" class="btn btn-outline">
+                Clear
+            </a>
+
+        </form>
+
+
+        <div id="vehicleResults">
+
+            {% include 'partials/vehicle_list.html' %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

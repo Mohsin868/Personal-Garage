@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Delete Vehicle | My Garage
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <section class="car-card">
+
+        <h2>Delete Vehicle</h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong>{{ car.name }}</strong>?
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button type="submit">Yes, Delete Vehicle</button>
+
+        </form>
+
+        <p>
+            <a href="{% url 'car_detail' car.id %}">
+                Cancel
+            </a>
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}

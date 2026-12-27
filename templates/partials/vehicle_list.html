@@ -1,0 +1,54 @@
+
+<div class="vehicle-grid">
+
+    {% for car in cars %}
+
+        <div class="vehicle-card">
+
+            {% if car.image %}
+                <div class="vehicle-image">
+                    <img src="{{ car.image.url }}" alt="{{ car.name }}">
+                </div>
+            {% else %}
+                <div class="vehicle-image vehicle-image-placeholder">
+                    <span>No Image Available</span>
+                </div>
+            {% endif %}
+
+            <div class="vehicle-card-header">
+                <h3>{{ car.name }}</h3>
+
+                <span class="vehicle-year">
+                    {{ car.model_year }}
+                </span>
+            </div>
+
+            <div class="vehicle-info">
+                <p>
+                    <strong>Engine:</strong>
+                    {{ car.engine }}
+                </p>
+
+                <p>
+                    <strong>Registration:</strong>
+                    {{ car.registration }}
+                </p>
+            </div>
+
+            <a href="{% url 'car_detail' car.id %}"
+               class="btn btn-outline">
+                View Details
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-state">
+            <h3>No vehicles found</h3>
+            <p>Try changing your search or filters.</p>
+        </div>
+
+    {% endfor %}
+
+</div>

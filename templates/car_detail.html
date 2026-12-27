@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Vehicle Details | My Garage
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <section class="car-card">
+
+        <h2>Vehicle Details</h2>
+
+        {% if car.image %}
+            <div class="vehicle-detail-image">
+                <img src="{{ car.image.url }}" alt="{{ car.name }}">
+            </div>
+        {% else %}
+            <div class="vehicle-detail-image vehicle-image-placeholder">
+                <span>No Image Available</span>
+            </div>
+        {% endif %}
+
+        <div class="car-detail">
+            <span class="label">Vehicle:</span>
+            {{ car.name }}
+        </div>
+
+        <div class="car-detail">
+            <span class="label">Model:</span>
+            {{ car.model_year }}
+        </div>
+
+        <div class="car-detail">
+            <span class="label">Engine:</span>
+            {{ car.engine }}
+        </div>
+
+        <div class="car-detail">
+            <span class="label">Registration:</span>
+            {{ car.registration }}
+        </div>
+
+        <p>
+            <a href="{% url 'edit_car' car.id %}">Edit Vehicle</a>
+        </p>
+
+        <p>
+            <a href="{% url 'delete_car' car.id %}">Delete Vehicle</a>
+        </p>
+
+        <p>
+            <a href="{% url 'home' %}">Back to Garage</a>
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}
